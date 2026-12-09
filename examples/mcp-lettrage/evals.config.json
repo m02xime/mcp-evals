@@ -1,0 +1,84 @@
+{
+  "cases": "cases.jsonl",
+  "model": "claude-haiku-5-5",
+  "effort": "medium",
+  "runs": 3,
+  "concurrency": 1,
+  "maxTurns": 12,
+  "system": "Tu es l'assistant comptable chargé du lettrage bancaire d'une PME française (date du jour : 2026-11-30).\nPour chaque ligne de relevé bancaire reçue, tu identifies les factures clients qu'elle règle et tu qualifies l'écart éventuel.\n\nRègles :\n- Les numéros de facture ont la forme F2026-0418, les avoirs AV2026-012. Les libellés bancaires sont tronqués et abrégés ; une référence peut contenir une faute de frappe ; le payeur peut être une holding ou un sigle.\n- type_ecart : \"aucun\" (le montant solde exactement les factures), \"paiement_partiel\", \"trop_percu\", \"escompte\" (escompte pour paiement anticipé prévu sur la facture), \"avoir\" (le client a déduit un avoir non imputé), \"double_paiement\" (facture déjà soldée payée une seconde fois), \"inconnu\".\n- montant_ecart = |reste dû total des factures retenues − montant reçu| (pour un double paiement, c'est donc le montant reçu ; pour un avoir, le montant de l'avoir).\n- Termine TOUJOURS en appelant l'outil final_answer, une seule fois. Ta réponse n'est évaluée que par cet appel.",
+  "answerSchema": {
+    "type": "object",
+    "properties": {
+      "factures": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Numéros complets des factures réglées par ce paiement, ex. [\"F2026-0418\"]. Vide si aucune."
+      },
+      "avoirs": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Numéros des avoirs déduits par le client, ex. [\"AV2026-012\"]. Vide si aucun."
+      },
+      "type_ecart": {
+        "type": "string",
+        "enum": [
+          "aucun",
+          "paiement_partiel",
+          "double_paiement",
+          "escompte",
+          "avoir",
+          "trop_percu",
+          "inconnu"
+        ],
+        "description": "Nature de l'écart entre le montant reçu et le reste dû des factures"
+      },
+      "montant_ecart": {
+        "type": "number",
+        "description": "|reste dû total des factures − montant reçu|, en euros (0 si aucun écart)"
+      },
+      "confiance": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "description": "Confiance dans ce rapprochement, entre 0 et 1"
+      },
+      "justification": {
+        "type": "string",
+        "description": "Une ou deux phrases"
+      }
+    },
+    "required": [
+      "factures",
+      "avoirs",
+      "type_ecart",
+      "montant_ecart",
+      "confiance",
+      "justification"
+    ],
+    "additionalProperties": false
+  },
+  "configs": [
+    {
+      "id": "no-tools",
+      "systemAppendFile": "ledger.md"
+    },
+    {
+      "id": "v1",
+      "server": {
+        "type": "http",
+        "url": "https://mcp-lettrage-production.up.railway.app/v1/mcp"
+      }
+    },
+    {
+      "id": "v2",
+      "server": {
+        "type": "http",
+        "url": "https://mcp-lettrage-production.up.railway.app/mcp"
+      }
+    }
+  ]
+}
