@@ -36,9 +36,15 @@ export function markdownReport(opts: {
     row("Latency p50 / p95", (x) => `${x.latencyP50s} s / ${x.latencyP95s} s`),
     row("Model turns / run", (x) => String(x.turnsPerRun)),
     row("Tool calls / run", (x) => String(x.toolCallsPerRun)),
+    row("Tool errors / run (runs affected)", (x) => `${x.toolErrorsPerRun} (${x.runsWithToolErrors} %)`),
     row("Tools used (% of runs)", (x) => Object.entries(x.toolUsage).map(([t, p]) => `\`${t}\` ${p} %`).join("<br>") || "–"),
     row("Errors", (x) => Object.entries(x.errors).map(([e, n]) => `${e} (${n})`).join("<br>") || "–"),
   ];
+  const noisy = s.filter((x) => x.runsWithToolErrors >= 10);
+  if (noisy.length) {
+    lines.push("", "> **Warning: tool errors.** Some runs got errors back from the MCP server. If they come from the infrastructure (rate limits, timeouts, server crashes) rather than from bad arguments, the pass rate measures the server's availability, not the tools' usefulness.");
+    for (const x of noisy) lines.push(`> - \`${x.config}\`: ${x.runsWithToolErrors} % of runs; most frequent: ${x.topToolErrors.map((e) => `"${e.message.replace(/\|/g, "/")}" (${e.count})`).join(", ")}`);
+  }
   if (tags.length) {
     lines.push("", "## Pass rate by tag", "", `| Tag | ${ids.join(" | ")} |`, `|---|${ids.map(() => "---:").join("|")}|`);
     for (const t of tags) lines.push(`| ${t} | ${s.map((x) => (x.byTag[t] === undefined ? "–" : `${x.byTag[t]} %`)).join(" | ")} |`);
