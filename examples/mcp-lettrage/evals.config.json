@@ -70,14 +70,14 @@
       "id": "v1",
       "server": {
         "type": "http",
-        "url": "https://mcp-lettrage-production.up.railway.app/v1/mcp"
+        "url": "https://mcp-lettrage.vercel.app/v1/mcp"
       }
     },
     {
       "id": "v2",
       "server": {
         "type": "http",
-        "url": "https://mcp-lettrage-production.up.railway.app/mcp"
+        "url": "https://mcp-lettrage.vercel.app/mcp"
       }
     }
   ]
