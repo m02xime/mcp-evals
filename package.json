@@ -1,0 +1,60 @@
+{
+  "name": "@m02xime/mcp-evals",
+  "version": "0.1.0",
+  "description": "Measure whether an MCP server actually helps an agent: run the same cases with no tools vs one or more MCP servers, grade in code (or with an LLM judge), compare pass rate, tokens, cost, latency and variance.",
+  "type": "module",
+  "license": "MIT",
+  "author": "m02xime",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/m02xime/mcp-evals.git"
+  },
+  "homepage": "https://github.com/m02xime/mcp-evals#readme",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "evals",
+    "llm",
+    "agents",
+    "claude",
+    "anthropic",
+    "benchmark"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "mcp-evals": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "dev": "tsx src/cli.ts",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

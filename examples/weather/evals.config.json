@@ -1,0 +1,15 @@
+{
+  "cases": "cases.jsonl",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "runs": 2,
+  "concurrency": 4,
+  "maxTurns": 8,
+  "system": "You answer questions about the weather network of the fictional region of Aurel (year 2031). Use the tools available to you. If you cannot know the answer, say so plainly instead of guessing.",
+  "judge": { "model": "claude-haiku-5-5" },
+  "configs": [
+    { "id": "no-tools" },
+    { "id": "one-tool", "server": { "type": "stdio", "command": "node", "args": ["server.mjs"], "cwd": "." }, "tools": ["get_reading"] },
+    { "id": "all-tools", "server": { "type": "stdio", "command": "node", "args": ["server.mjs"], "cwd": "." } }
+  ]
+}

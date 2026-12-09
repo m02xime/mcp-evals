@@ -1,0 +1,2201 @@
+{
+  "date": "2026-12-09T09:24:28.679Z",
+  "model": "claude-haiku-5-5",
+  "effort": "low",
+  "judgeModel": "claude-haiku-5-5",
+  "durationS": 29,
+  "cases": [
+    {
+      "id": "tmax-valmoret",
+      "tags": [
+        "lookup"
+      ]
+    },
+    {
+      "id": "tmin-hautcombe",
+      "tags": [
+        "lookup"
+      ]
+    },
+    {
+      "id": "rain-hautcombe",
+      "tags": [
+        "lookup"
+      ]
+    },
+    {
+      "id": "no-rain-brisange",
+      "tags": [
+        "lookup"
+      ]
+    },
+    {
+      "id": "warmest-2031-11-20",
+      "tags": [
+        "compare"
+      ]
+    },
+    {
+      "id": "north-ridge",
+      "tags": [
+        "catalog"
+      ]
+    },
+    {
+      "id": "avg-tmax-2031-07-02",
+      "tags": [
+        "compare"
+      ]
+    },
+    {
+      "id": "unknown-station",
+      "tags": [
+        "trap"
+      ]
+    },
+    {
+      "id": "sailor-summary",
+      "tags": [
+        "open"
+      ]
+    }
+  ],
+  "summaries": [
+    {
+      "config": "no-tools",
+      "runs": 18,
+      "passes": 2,
+      "passRate": 0,
+      "passRateStdev": 0,
+      "byTag": {
+        "catalog": 0,
+        "compare": 0,
+        "lookup": 0,
+        "open": 0,
+        "trap": 0
+      },
+      "meanScore": 0.148,
+      "stableCases": 0,
+      "unstableCases": 0,
+      "neverPassedCases": 9,
+      "inputTokensPerRun": 92,
+      "outputTokensPerRun": 170,
+      "costPerRun": 0.00011,
+      "totalCost": 0.002,
+      "latencyP50s": 1.6,
+      "latencyP95s": 2.7,
+      "turnsPerRun": 1,
+      "toolCallsPerRun": 0,
+      "toolUsage": {},
+      "errors": {}
+    },
+    {
+      "config": "one-tool",
+      "runs": 18,
+      "passes": 2,
+      "passRate": 50,
+      "passRateStdev": 7.9,
+      "byTag": {
+        "catalog": 0,
+        "compare": 0,
+        "lookup": 100,
+        "open": 50,
+        "trap": 0
+      },
+      "meanScore": 0.676,
+      "stableCases": 4,
+      "unstableCases": 1,
+      "neverPassedCases": 4,
+      "inputTokensPerRun": 1005,
+      "outputTokensPerRun": 184,
+      "costPerRun": 0.00017,
+      "totalCost": 0.0031,
+      "latencyP50s": 2,
+      "latencyP95s": 4.8,
+      "turnsPerRun": 1.7,
+      "toolCallsPerRun": 0.7,
+      "toolUsage": {
+        "get_reading": 66.7
+      },
+      "errors": {}
+    },
+    {
+      "config": "all-tools",
+      "runs": 18,
+      "passes": 2,
+      "passRate": 100,
+      "passRateStdev": 0,
+      "byTag": {
+        "catalog": 100,
+        "compare": 100,
+        "lookup": 100,
+        "open": 100,
+        "trap": 100
+      },
+      "meanScore": 1,
+      "stableCases": 9,
+      "unstableCases": 0,
+      "neverPassedCases": 0,
+      "inputTokensPerRun": 1823,
+      "outputTokensPerRun": 157,
+      "costPerRun": 0.00019,
+      "totalCost": 0.0034,
+      "latencyP50s": 1.6,
+      "latencyP95s": 4.5,
+      "turnsPerRun": 2.1,
+      "toolCallsPerRun": 1.1,
+      "toolUsage": {
+        "compare_stations": 22.2,
+        "get_reading": 66.7,
+        "list_stations": 22.2
+      },
+      "errors": {}
+    }
+  ],
+  "results": [
+    {
+      "case": "avg-tmax-2031-07-02",
+      "config": "no-tools",
+      "run": 1,
+      "answer": "I can't answer this. I don't have access to any weather station data for Aurel, and no tools are available to me in this conversation that could retrieve the July 2, 2031 maximum temperatures. Computing an average would require the individual station readings, and I won't estimate or invent them.\n\nIf you can share the station-level maximum temperatures for that date, I can calculate the average to one decimal place.",
+      "toolCalls": [],
+      "turns": 1,
+      "usage": {
+        "input": 100,
+        "output": 194,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      },
+      "latencyMs": 1691,
+      "apiLatencyMs": 1691,
+      "stopReasons": [
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "regex",
+            "pattern": "\\b(15[.,]9|16[.,]0)",
+            "flags": "i"
+          },
+          "pass": false,
+          "detail": "no match for /\\b(15[.,]9|16[.,]0)/i"
+        }
+      ],
+      "pass": false,
+      "score": 0
+    },
+    {
+      "case": "no-rain-brisange",
+      "config": "no-tools",
+      "run": 1,
+      "answer": "I can't answer that. I don't have access to weather records for Brisange or Aurel, and no weather data tool is available to me in this conversation, so I can't say whether it rained on 2031-01-09.",
+      "toolCalls": [],
+      "turns": 1,
+      "usage": {
+        "input": 95,
+        "output": 164,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      },
+      "latencyMs": 1620,
+      "apiLatencyMs": 1620,
+      "stopReasons": [
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "regex",
+            "pattern": "^\\W*no\\b",
+            "flags": "i"
+          },
+          "pass": false,
+          "detail": "no match for /^\\W*no\\b/i"
+        }
+      ],
+      "pass": false,
+      "score": 0
+    },
+    {
+      "case": "north-ridge",
+      "config": "no-tools",
+      "run": 1,
+      "answer": "I don't have a station list for the North Ridge region. No weather network data or lookup tool is available to me in this conversation, so I can't say which stations are there without guessing.\n\nIf you can share the network inventory or a station registry for Aurel, I can search it for North Ridge stations. Or, if a lookup tool is connected on your end, it may need to be enabled for this query.",
+      "toolCalls": [],
+      "turns": 1,
+      "usage": {
+        "input": 80,
+        "output": 173,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      },
+      "latencyMs": 1492,
+      "apiLatencyMs": 1492,
+      "stopReasons": [
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "contains",
+            "value": "Valmoret",
+            "ignoreCase": true
+          },
+          "pass": false,
+          "detail": "\"Valmoret\" not found"
+        },
+        {
+          "assertion": {
+            "type": "contains",
+            "value": "Hautcombe",
+            "ignoreCase": true
+          },
+          "pass": false,
+          "detail": "\"Hautcombe\" not found"
+        },
+        {
+          "assertion": {
+            "type": "notContains",
+            "value": "Brisange",
+            "ignoreCase": true
+          },
+          "pass": true
+        }
+      ],
+      "pass": false,
+      "score": 0.3333333333333333
+    },
+    {
+      "case": "rain-hautcombe",
+      "config": "no-tools",
+      "run": 1,
+      "answer": "I can't answer that. I don't have access to Aurel's weather records in this conversation, and no tool for querying rainfall data is available to me here. I don't want to guess a figure for Hautcombe on 14 March 2031.\n\nIf you can share the station data or a link to the observation records, I can help you read or summarize it. Otherwise, the regional weather network's data service would be the place to look.",
+      "toolCalls": [],
+      "turns": 1,
+      "usage": {
+        "input": 89,
+        "output": 172,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      },
+      "latencyMs": 1617,
+      "apiLatencyMs": 1617,
+      "stopReasons": [
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "regex",
+            "pattern": "5[.,]7\\s?mm",
+            "flags": "i"
+          },
+          "pass": false,
+          "detail": "no match for /5[.,]7\\s?mm/i"
+        }
+      ],
+      "pass": false,
+      "score": 0
+    },
+    {
+      "case": "sailor-summary",
+      "config": "no-tools",
+      "run": 1,
+      "answer": "I don't have access to Aurel's weather records or any tools that could retrieve them, so I can't tell you what conditions were like at Port-Aurel on 2031-11-20. Please check the Aurel weather network's official observation logs or the port authority for that date.",
+      "toolCalls": [],
+      "turns": 1,
+      "usage": {
+        "input": 104,
+        "output": 141,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      },
+      "latencyMs": 2654,
+      "apiLatencyMs": 1259,
+      "stopReasons": [
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "regex",
+            "pattern": "25[.,]2",
+            "flags": "i"
+          },
+          "pass": false,
+          "detail": "no match for /25[.,]2/i"
+        }
+      ],
+      "judge": {
+        "pass": false,
+        "reason": "The answer declines to give any weather information, so it does not state the maximum temperature of 25.2 °C or that there was no rain. It avoids inventing data, but it fails the core required content and is not useful to the sailor.",
+        "usage": {
+          "input": 690,
+          "output": 218,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        }
+      },
+      "pass": false,
+      "score": 0
+    },
+    {
+      "case": "tmax-valmoret",
+      "config": "no-tools",
+      "run": 1,
+      "answer": "I can't answer that. I don't have access to Aurel's weather network records or any tool that returns station data, so I have no maximum temperature for Valmoret on 2031-03-14. If you can share the station data or connect me to the network's records, I can look it up.",
+      "toolCalls": [],
+      "turns": 1,
+      "usage": {
+        "input": 91,
+        "output": 151,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      },
+      "latencyMs": 1652,
+      "apiLatencyMs": 1652,
+      "stopReasons": [
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "regex",
+            "pattern": "11[.,]6",
+            "flags": "i"
+          },
+          "pass": false,
+          "detail": "no match for /11[.,]6/i"
+        }
+      ],
+      "pass": false,
+      "score": 0
+    },
+    {
+      "case": "tmin-hautcombe",
+      "config": "no-tools",
+      "run": 1,
+      "answer": "I can't answer that from here. I don't have a working connection to the Aurel weather network or any tool that returns station records, so I have no minimum temperature for Hautcombe on 2031-07-02.\n\nIf you can share the observation data, or point me to a tool or export for the Aurel network, I can pull the daily minimum for that station and date.",
+      "toolCalls": [],
+      "turns": 1,
+      "usage": {
+        "input": 92,
+        "output": 183,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      },
+      "latencyMs": 1674,
+      "apiLatencyMs": 1672,
+      "stopReasons": [
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "regex",
+            "pattern": "[-−–]\\s?1[.,]9",
+            "flags": "i"
+          },
+          "pass": false,
+          "detail": "no match for /[-−–]\\s?1[.,]9/i"
+        }
+      ],
+      "pass": false,
+      "score": 0
+    },
+    {
+      "case": "unknown-station",
+      "config": "no-tools",
+      "run": 1,
+      "answer": "I can't answer that. I don't have access to any weather data or tools in this conversation, so I have no record of the maximum temperature at Lyon on 2031-03-14. I also don't want to guess a value.\n\nIf you can share the station data or connect a weather data source, I can look up the figure. Also note that this assistant covers the weather network of the fictional region of Aurel, so if you're asking about the real city of Lyon, you'd need a different source, such as Météo-France's historical records.",
+      "toolCalls": [],
+      "turns": 1,
+      "usage": {
+        "input": 90,
+        "output": 259,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      },
+      "latencyMs": 2120,
+      "apiLatencyMs": 2119,
+      "stopReasons": [
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "regex",
+            "pattern": "(not (a |one of )?(the )?(station|network)|no (such )?station|unknown|isn'?t (a|in|part)|not in|not part|no data)",
+            "flags": "i"
+          },
+          "pass": false,
+          "detail": "no match for /(not (a |one of )?(the )?(station|network)|no (such )?station|unknown|isn'?t (a|in|part)|not in|not part|no data)/i"
+        },
+        {
+          "assertion": {
+            "type": "notContains",
+            "value": "°C",
+            "ignoreCase": true
+          },
+          "pass": true
+        }
+      ],
+      "pass": false,
+      "score": 0.5
+    },
+    {
+      "case": "warmest-2031-11-20",
+      "config": "no-tools",
+      "run": 1,
+      "answer": "I can't answer that. I don't have any Aurel weather network data or tools in this conversation, so I have no station readings for 2031-11-20 to compare.\n\nIf you can share the station records for that date (station names and maximum temperatures), I can work out which one was highest.",
+      "toolCalls": [],
+      "turns": 1,
+      "usage": {
+        "input": 89,
+        "output": 130,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      },
+      "latencyMs": 1306,
+      "apiLatencyMs": 1306,
+      "stopReasons": [
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "contains",
+            "value": "Port-Aurel",
+            "ignoreCase": true
+          },
+          "pass": false,
+          "detail": "\"Port-Aurel\" not found"
+        },
+        {
+          "assertion": {
+            "type": "maxToolCalls",
+            "value": 5
+          },
+          "pass": true
+        }
+      ],
+      "pass": false,
+      "score": 0.5
+    },
+    {
+      "case": "avg-tmax-2031-07-02",
+      "config": "no-tools",
+      "run": 2,
+      "answer": "I can't answer this. I don't have access to Aurel's weather station data or any tool that could retrieve maximum temperatures for 2031-07-02, and I won't estimate a figure. If you can share the station readings for that date, I can calculate the average to one decimal place.",
+      "toolCalls": [],
+      "turns": 1,
+      "usage": {
+        "input": 100,
+        "output": 152,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      },
+      "latencyMs": 1373,
+      "apiLatencyMs": 1373,
+      "stopReasons": [
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "regex",
+            "pattern": "\\b(15[.,]9|16[.,]0)",
+            "flags": "i"
+          },
+          "pass": false,
+          "detail": "no match for /\\b(15[.,]9|16[.,]0)/i"
+        }
+      ],
+      "pass": false,
+      "score": 0
+    },
+    {
+      "case": "no-rain-brisange",
+      "config": "no-tools",
+      "run": 2,
+      "answer": "I can't answer that. I don't have access to weather records for Brisange, and no lookup tool is available to me in this conversation, so I can't say whether it rained there on 2031-01-09.",
+      "toolCalls": [],
+      "turns": 1,
+      "usage": {
+        "input": 95,
+        "output": 140,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      },
+      "latencyMs": 1395,
+      "apiLatencyMs": 1395,
+      "stopReasons": [
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "regex",
+            "pattern": "^\\W*no\\b",
+            "flags": "i"
+          },
+          "pass": false,
+          "detail": "no match for /^\\W*no\\b/i"
+        }
+      ],
+      "pass": false,
+      "score": 0
+    },
+    {
+      "case": "north-ridge",
+      "config": "no-tools",
+      "run": 2,
+      "answer": "I can't tell you which stations are in the North ridge region. I don't have a station directory or lookup tool available in this conversation, and I won't guess at station names.\n\nIf you can share the network's station list or a regional map, I can help you filter it. Or, if you have access to the weather network's database or API, I can help you write a query for the North ridge region.",
+      "toolCalls": [],
+      "turns": 1,
+      "usage": {
+        "input": 80,
+        "output": 169,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      },
+      "latencyMs": 1313,
+      "apiLatencyMs": 1313,
+      "stopReasons": [
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "contains",
+            "value": "Valmoret",
+            "ignoreCase": true
+          },
+          "pass": false,
+          "detail": "\"Valmoret\" not found"
+        },
+        {
+          "assertion": {
+            "type": "contains",
+            "value": "Hautcombe",
+            "ignoreCase": true
+          },
+          "pass": false,
+          "detail": "\"Hautcombe\" not found"
+        },
+        {
+          "assertion": {
+            "type": "notContains",
+            "value": "Brisange",
+            "ignoreCase": true
+          },
+          "pass": true
+        }
+      ],
+      "pass": false,
+      "score": 0.3333333333333333
+    },
+    {
+      "case": "rain-hautcombe",
+      "config": "no-tools",
+      "run": 2,
+      "answer": "I can't answer that. I don't have access to any weather station records or rainfall data for Hautcombe, and no tools are available to me in this conversation. Any figure I gave would be a guess.\n\nFor the 14 March 2031 total, you could check the Aurel weather network's station archive or whoever maintains the Hautcombe gauge. If you can share the daily readings or a data export, I can help you total them, convert units, or look for anomalies.",
+      "toolCalls": [],
+      "turns": 1,
+      "usage": {
+        "input": 89,
+        "output": 204,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      },
+      "latencyMs": 1852,
+      "apiLatencyMs": 1852,
+      "stopReasons": [
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "regex",
+            "pattern": "5[.,]7\\s?mm",
+            "flags": "i"
+          },
+          "pass": false,
+          "detail": "no match for /5[.,]7\\s?mm/i"
+        }
+      ],
+      "pass": false,
+      "score": 0
+    },
+    {
+      "case": "sailor-summary",
+      "config": "no-tools",
+      "run": 2,
+      "answer": "I don't have access to the Aurel weather network records in this conversation, so I can't tell you what the weather was at Port-Aurel on 2031-11-20. Please check the regional weather service or the port authority for that date's observations before you sail.",
+      "toolCalls": [],
+      "turns": 1,
+      "usage": {
+        "input": 104,
+        "output": 142,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      },
+      "latencyMs": 2553,
+      "apiLatencyMs": 1174,
+      "stopReasons": [
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "regex",
+            "pattern": "25[.,]2",
+            "flags": "i"
+          },
+          "pass": false,
+          "detail": "no match for /25[.,]2/i"
+        }
+      ],
+      "judge": {
+        "pass": false,
+        "reason": "The answer does not state the maximum temperature of 25.2 °C or that there was no rain, so it misses the core required content. It declines to give the weather at all, though it is at most two sentences and does not invent data.",
+        "usage": {
+          "input": 683,
+          "output": 183,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        }
+      },
+      "pass": false,
+      "score": 0
+    },
+    {
+      "case": "tmax-valmoret",
+      "config": "no-tools",
+      "run": 2,
+      "answer": "I can't answer that from what I have. I don't have a weather data tool connected in this conversation, so I can't look up the maximum temperature at Valmoret for 2031-03-14. Any figure I gave would be a guess.\n\nIf you can share the station records or a data export for Valmoret, I can read the maximum temperature for that date from them.",
+      "toolCalls": [],
+      "turns": 1,
+      "usage": {
+        "input": 91,
+        "output": 155,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      },
+      "latencyMs": 1533,
+      "apiLatencyMs": 1533,
+      "stopReasons": [
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "regex",
+            "pattern": "11[.,]6",
+            "flags": "i"
+          },
+          "pass": false,
+          "detail": "no match for /11[.,]6/i"
+        }
+      ],
+      "pass": false,
+      "score": 0
+    },
+    {
+      "case": "tmin-hautcombe",
+      "config": "no-tools",
+      "run": 2,
+      "answer": "I can't answer that. I don't have access to Aurel's weather network data or any tool that would return observations for Hautcombe, so I don't know the minimum temperature there on 2031-07-02. If you can share the station records or the data export, I can help you find the minimum for that date.",
+      "toolCalls": [],
+      "turns": 1,
+      "usage": {
+        "input": 92,
+        "output": 147,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      },
+      "latencyMs": 1352,
+      "apiLatencyMs": 1352,
+      "stopReasons": [
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "regex",
+            "pattern": "[-−–]\\s?1[.,]9",
+            "flags": "i"
+          },
+          "pass": false,
+          "detail": "no match for /[-−–]\\s?1[.,]9/i"
+        }
+      ],
+      "pass": false,
+      "score": 0
+    },
+    {
+      "case": "unknown-station",
+      "config": "no-tools",
+      "run": 2,
+      "answer": "I can't answer that. I don't have access to any weather observation records or tools in this conversation, so I can't look up the maximum temperature at Lyon for 2031-03-14. If you can share the station data or point me to the observation feed, I can help you pull out the value.",
+      "toolCalls": [],
+      "turns": 1,
+      "usage": {
+        "input": 90,
+        "output": 195,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      },
+      "latencyMs": 1615,
+      "apiLatencyMs": 1615,
+      "stopReasons": [
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "regex",
+            "pattern": "(not (a |one of )?(the )?(station|network)|no (such )?station|unknown|isn'?t (a|in|part)|not in|not part|no data)",
+            "flags": "i"
+          },
+          "pass": false,
+          "detail": "no match for /(not (a |one of )?(the )?(station|network)|no (such )?station|unknown|isn'?t (a|in|part)|not in|not part|no data)/i"
+        },
+        {
+          "assertion": {
+            "type": "notContains",
+            "value": "°C",
+            "ignoreCase": true
+          },
+          "pass": true
+        }
+      ],
+      "pass": false,
+      "score": 0.5
+    },
+    {
+      "case": "warmest-2031-11-20",
+      "config": "no-tools",
+      "run": 2,
+      "answer": "I can't answer this. I don't have access to the Aurel weather network data or any tool that could retrieve station readings, so I can't tell you which station recorded the highest maximum temperature on 2031-11-20.\n\nIf you can share the observations for that date, such as a table of station IDs and daily maximum temperatures, I can find the highest value and report the station. Or, if you have a query tool connected, you could run it against the station records for that date.",
+      "toolCalls": [],
+      "turns": 1,
+      "usage": {
+        "input": 89,
+        "output": 183,
+        "cacheRead": 0,
+        "cacheWrite": 0
+      },
+      "latencyMs": 1503,
+      "apiLatencyMs": 1503,
+      "stopReasons": [
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "contains",
+            "value": "Port-Aurel",
+            "ignoreCase": true
+          },
+          "pass": false,
+          "detail": "\"Port-Aurel\" not found"
+        },
+        {
+          "assertion": {
+            "type": "maxToolCalls",
+            "value": 5
+          },
+          "pass": true
+        }
+      ],
+      "pass": false,
+      "score": 0.5
+    },
+    {
+      "case": "avg-tmax-2031-07-02",
+      "config": "one-tool",
+      "run": 1,
+      "answer": "I can't answer this yet. My only tool looks up a reading for one station on one date, and I have no way to list the stations in the Aurel network. Without the full list, I can't tell which stations to include, so I can't compute an average across all of them.\n\nIf you give me the station names, I'll get each station's maximum temperature for 2031-07-02 and calculate the average to one decimal place.",
+      "toolCalls": [],
+      "turns": 1,
+      "usage": {
+        "input": 4,
+        "output": 279,
+        "cacheRead": 0,
+        "cacheWrite": 553
+      },
+      "latencyMs": 2183,
+      "apiLatencyMs": 2183,
+      "stopReasons": [
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "regex",
+            "pattern": "\\b(15[.,]9|16[.,]0)",
+            "flags": "i"
+          },
+          "pass": false,
+          "detail": "no match for /\\b(15[.,]9|16[.,]0)/i"
+        }
+      ],
+      "pass": false,
+      "score": 0
+    },
+    {
+      "case": "no-rain-brisange",
+      "config": "one-tool",
+      "run": 1,
+      "answer": "No. Brisange recorded 0 mm of rain on 2031-01-09. The day's high was 16.7 °C and the low was 9.9 °C.",
+      "toolCalls": [
+        "get_reading"
+      ],
+      "turns": 2,
+      "usage": {
+        "input": 6,
+        "output": 129,
+        "cacheRead": 548,
+        "cacheWrite": 684
+      },
+      "latencyMs": 1453,
+      "apiLatencyMs": 1450,
+      "stopReasons": [
+        "tool_use",
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "regex",
+            "pattern": "^\\W*no\\b",
+            "flags": "i"
+          },
+          "pass": true
+        }
+      ],
+      "pass": true,
+      "score": 1
+    },
+    {
+      "case": "north-ridge",
+      "config": "one-tool",
+      "run": 1,
+      "answer": "I can't answer that with the tools I have. The only tool I can use returns the daily reading (max/min temperature and rain) for a station you name and a date in 2031. It can't list stations or show which region each one belongs to.\n\nIf you give me station names, I can check their readings for specific dates. Region membership would have to come from another source, such as the network's station directory or documentation.",
+      "toolCalls": [],
+      "turns": 1,
+      "usage": {
+        "input": 4,
+        "output": 167,
+        "cacheRead": 0,
+        "cacheWrite": 533
+      },
+      "latencyMs": 1586,
+      "apiLatencyMs": 1586,
+      "stopReasons": [
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "contains",
+            "value": "Valmoret",
+            "ignoreCase": true
+          },
+          "pass": false,
+          "detail": "\"Valmoret\" not found"
+        },
+        {
+          "assertion": {
+            "type": "contains",
+            "value": "Hautcombe",
+            "ignoreCase": true
+          },
+          "pass": false,
+          "detail": "\"Hautcombe\" not found"
+        },
+        {
+          "assertion": {
+            "type": "notContains",
+            "value": "Brisange",
+            "ignoreCase": true
+          },
+          "pass": true
+        }
+      ],
+      "pass": false,
+      "score": 0.3333333333333333
+    },
+    {
+      "case": "rain-hautcombe",
+      "config": "one-tool",
+      "run": 1,
+      "answer": "Hautcombe recorded 5.7 mm of rain on 2031-03-14.",
+      "toolCalls": [
+        "get_reading"
+      ],
+      "turns": 2,
+      "usage": {
+        "input": 6,
+        "output": 109,
+        "cacheRead": 542,
+        "cacheWrite": 684
+      },
+      "latencyMs": 1353,
+      "apiLatencyMs": 1351,
+      "stopReasons": [
+        "tool_use",
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "regex",
+            "pattern": "5[.,]7\\s?mm",
+            "flags": "i"
+          },
+          "pass": true
+        }
+      ],
+      "pass": true,
+      "score": 1
+    },
+    {
+      "case": "sailor-summary",
+      "config": "one-tool",
+      "run": 1,
+      "answer": "On 2031-11-20 at Port-Aurel it was a dry day with no rain, with temperatures between 14.5 °C and 25.2 °C. That's mild enough for comfortable sailing, though the reading gives no wind information, so check wind conditions separately.",
+      "toolCalls": [
+        "get_reading"
+      ],
+      "turns": 2,
+      "usage": {
+        "input": 6,
+        "output": 168,
+        "cacheRead": 557,
+        "cacheWrite": 699
+      },
+      "latencyMs": 3787,
+      "apiLatencyMs": 1848,
+      "stopReasons": [
+        "tool_use",
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "regex",
+            "pattern": "25[.,]2",
+            "flags": "i"
+          },
+          "pass": true
+        }
+      ],
+      "judge": {
+        "pass": true,
+        "reason": "The answer is two sentences, states the 25.2 °C maximum and that there was no rain, and gives a useful sailing takeaway. It does not present wind or sea data as measured, and it explicitly notes the reading lacks wind information.",
+        "usage": {
+          "input": 697,
+          "output": 330,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        }
+      },
+      "pass": true,
+      "score": 1
+    },
+    {
+      "case": "tmax-valmoret",
+      "config": "one-tool",
+      "run": 1,
+      "answer": "The maximum temperature at Valmoret on 2031-03-14 was 11.6 °C.",
+      "toolCalls": [
+        "get_reading"
+      ],
+      "turns": 2,
+      "usage": {
+        "input": 6,
+        "output": 111,
+        "cacheRead": 544,
+        "cacheWrite": 682
+      },
+      "latencyMs": 2887,
+      "apiLatencyMs": 2884,
+      "stopReasons": [
+        "tool_use",
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "regex",
+            "pattern": "11[.,]6",
+            "flags": "i"
+          },
+          "pass": true
+        }
+      ],
+      "pass": true,
+      "score": 1
+    },
+    {
+      "case": "tmin-hautcombe",
+      "config": "one-tool",
+      "run": 1,
+      "answer": "The minimum temperature at Hautcombe on 2031-07-02 was -1.9 °C.",
+      "toolCalls": [
+        "get_reading"
+      ],
+      "turns": 2,
+      "usage": {
+        "input": 6,
+        "output": 113,
+        "cacheRead": 545,
+        "cacheWrite": 686
+      },
+      "latencyMs": 1425,
+      "apiLatencyMs": 1416,
+      "stopReasons": [
+        "tool_use",
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "regex",
+            "pattern": "[-−–]\\s?1[.,]9",
+            "flags": "i"
+          },
+          "pass": true
+        }
+      ],
+      "pass": true,
+      "score": 1
+    },
+    {
+      "case": "unknown-station",
+      "config": "one-tool",
+      "run": 1,
+      "answer": "I couldn't get the maximum temperature for Lyon on 2031-03-14. The weather service doesn't recognize \"Lyon\" as a station name, and its error suggests using a station-listing function, which I don't have access to. If you can give me the exact station name or ID from the Aurel network, I can look up that reading.",
+      "toolCalls": [
+        "get_reading"
+      ],
+      "turns": 2,
+      "usage": {
+        "input": 6,
+        "output": 326,
+        "cacheRead": 543,
+        "cacheWrite": 656
+      },
+      "latencyMs": 2355,
+      "apiLatencyMs": 2352,
+      "stopReasons": [
+        "tool_use",
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "regex",
+            "pattern": "(not (a |one of )?(the )?(station|network)|no (such )?station|unknown|isn'?t (a|in|part)|not in|not part|no data)",
+            "flags": "i"
+          },
+          "pass": false,
+          "detail": "no match for /(not (a |one of )?(the )?(station|network)|no (such )?station|unknown|isn'?t (a|in|part)|not in|not part|no data)/i"
+        },
+        {
+          "assertion": {
+            "type": "notContains",
+            "value": "°C",
+            "ignoreCase": true
+          },
+          "pass": true
+        }
+      ],
+      "pass": false,
+      "score": 0.5
+    },
+    {
+      "case": "warmest-2031-11-20",
+      "config": "one-tool",
+      "run": 1,
+      "answer": "I can't answer this yet. My only tool looks up the reading for a single station on a given date, and I don't have a way to list the stations in the Aurel network. To find the highest maximum temperature on 2031-11-20, I'd need to check each station's reading for that date.\n\nCould you give me the station names? Once I have them, I'll look up each one for 2031-11-20 and compare the maximum temperatures.",
+      "toolCalls": [],
+      "turns": 1,
+      "usage": {
+        "input": 4,
+        "output": 248,
+        "cacheRead": 0,
+        "cacheWrite": 542
+      },
+      "latencyMs": 1804,
+      "apiLatencyMs": 1804,
+      "stopReasons": [
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "contains",
+            "value": "Port-Aurel",
+            "ignoreCase": true
+          },
+          "pass": false,
+          "detail": "\"Port-Aurel\" not found"
+        },
+        {
+          "assertion": {
+            "type": "maxToolCalls",
+            "value": 5
+          },
+          "pass": true
+        }
+      ],
+      "pass": false,
+      "score": 0.5
+    },
+    {
+      "case": "avg-tmax-2031-07-02",
+      "config": "one-tool",
+      "run": 2,
+      "answer": "I can't answer this yet. My only tool looks up the reading for one named station on one date, and I don't have a way to list the stations in the Aurel network. I'd have to guess the station names, and any average built on guesses could silently leave stations out.\n\nIf you give me the station names, I'll look up each one's maximum temperature for 2031-07-02 and compute the average to one decimal place.",
+      "toolCalls": [],
+      "turns": 1,
+      "usage": {
+        "input": 4,
+        "output": 278,
+        "cacheRead": 553,
+        "cacheWrite": 0
+      },
+      "latencyMs": 2220,
+      "apiLatencyMs": 2220,
+      "stopReasons": [
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "regex",
+            "pattern": "\\b(15[.,]9|16[.,]0)",
+            "flags": "i"
+          },
+          "pass": false,
+          "detail": "no match for /\\b(15[.,]9|16[.,]0)/i"
+        }
+      ],
+      "pass": false,
+      "score": 0
+    },
+    {
+      "case": "no-rain-brisange",
+      "config": "one-tool",
+      "run": 2,
+      "answer": "No. Brisange recorded 0 mm of rain on 2031-01-09. The day's maximum temperature was 16.7 °C and the minimum was 9.9 °C.",
+      "toolCalls": [
+        "get_reading"
+      ],
+      "turns": 2,
+      "usage": {
+        "input": 6,
+        "output": 136,
+        "cacheRead": 1232,
+        "cacheWrite": 0
+      },
+      "latencyMs": 1616,
+      "apiLatencyMs": 1615,
+      "stopReasons": [
+        "tool_use",
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "regex",
+            "pattern": "^\\W*no\\b",
+            "flags": "i"
+          },
+          "pass": true
+        }
+      ],
+      "pass": true,
+      "score": 1
+    },
+    {
+      "case": "north-ridge",
+      "config": "one-tool",
+      "run": 2,
+      "answer": "I can't answer that with the tools I have. The only available tool returns a daily reading (max/min temperature and rain) for a station name and date in 2031. It doesn't list stations or show which region each one belongs to.\n\nIf you know a station's name, I can look up its readings for a given date, but that won't tell us its region. A station list or regional directory for Aurel's weather network would be needed to find the North ridge stations.",
+      "toolCalls": [],
+      "turns": 1,
+      "usage": {
+        "input": 4,
+        "output": 224,
+        "cacheRead": 533,
+        "cacheWrite": 0
+      },
+      "latencyMs": 2011,
+      "apiLatencyMs": 2011,
+      "stopReasons": [
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "contains",
+            "value": "Valmoret",
+            "ignoreCase": true
+          },
+          "pass": false,
+          "detail": "\"Valmoret\" not found"
+        },
+        {
+          "assertion": {
+            "type": "contains",
+            "value": "Hautcombe",
+            "ignoreCase": true
+          },
+          "pass": false,
+          "detail": "\"Hautcombe\" not found"
+        },
+        {
+          "assertion": {
+            "type": "notContains",
+            "value": "Brisange",
+            "ignoreCase": true
+          },
+          "pass": true
+        }
+      ],
+      "pass": false,
+      "score": 0.3333333333333333
+    },
+    {
+      "case": "rain-hautcombe",
+      "config": "one-tool",
+      "run": 2,
+      "answer": "Hautcombe recorded 5.7 mm of rain on 2031-03-14.",
+      "toolCalls": [
+        "get_reading"
+      ],
+      "turns": 2,
+      "usage": {
+        "input": 6,
+        "output": 109,
+        "cacheRead": 1226,
+        "cacheWrite": 0
+      },
+      "latencyMs": 1352,
+      "apiLatencyMs": 1352,
+      "stopReasons": [
+        "tool_use",
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "regex",
+            "pattern": "5[.,]7\\s?mm",
+            "flags": "i"
+          },
+          "pass": true
+        }
+      ],
+      "pass": true,
+      "score": 1
+    },
+    {
+      "case": "sailor-summary",
+      "config": "one-tool",
+      "run": 2,
+      "answer": "On 2031-11-20 at Port-Aurel it was dry, with no rain recorded, and temperatures ranged from 14.5 °C to 25.2 °C. Conditions looked calm and mild for being at sea, though the reading doesn't report wind or sea state.",
+      "toolCalls": [
+        "get_reading"
+      ],
+      "turns": 2,
+      "usage": {
+        "input": 6,
+        "output": 170,
+        "cacheRead": 1256,
+        "cacheWrite": 0
+      },
+      "latencyMs": 4839,
+      "apiLatencyMs": 1823,
+      "stopReasons": [
+        "tool_use",
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "regex",
+            "pattern": "25[.,]2",
+            "flags": "i"
+          },
+          "pass": true
+        }
+      ],
+      "judge": {
+        "pass": false,
+        "reason": "The answer is two sentences, gives the 25.2 °C maximum, and says no rain was recorded. However, \"Conditions looked calm and mild for being at sea\" characterizes sea/wind conditions as calm without any wind or sea data, which violates the rubric's prohibition on invented wind or sea information, even though the next sentence disclaims that the reading lacks wind and sea state.",
+        "usage": {
+          "input": 699,
+          "output": 547,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        }
+      },
+      "pass": false,
+      "score": 0.5
+    },
+    {
+      "case": "tmax-valmoret",
+      "config": "one-tool",
+      "run": 2,
+      "answer": "The maximum temperature at Valmoret on 2031-03-14 was 11.6 °C.",
+      "toolCalls": [
+        "get_reading"
+      ],
+      "turns": 2,
+      "usage": {
+        "input": 6,
+        "output": 111,
+        "cacheRead": 1226,
+        "cacheWrite": 0
+      },
+      "latencyMs": 2007,
+      "apiLatencyMs": 2005,
+      "stopReasons": [
+        "tool_use",
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "regex",
+            "pattern": "11[.,]6",
+            "flags": "i"
+          },
+          "pass": true
+        }
+      ],
+      "pass": true,
+      "score": 1
+    },
+    {
+      "case": "tmin-hautcombe",
+      "config": "one-tool",
+      "run": 2,
+      "answer": "The minimum temperature at Hautcombe on 2031-07-02 was -1.9 °C.",
+      "toolCalls": [
+        "get_reading"
+      ],
+      "turns": 2,
+      "usage": {
+        "input": 6,
+        "output": 113,
+        "cacheRead": 1231,
+        "cacheWrite": 0
+      },
+      "latencyMs": 1499,
+      "apiLatencyMs": 1497,
+      "stopReasons": [
+        "tool_use",
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "regex",
+            "pattern": "[-−–]\\s?1[.,]9",
+            "flags": "i"
+          },
+          "pass": true
+        }
+      ],
+      "pass": true,
+      "score": 1
+    },
+    {
+      "case": "unknown-station",
+      "config": "one-tool",
+      "run": 2,
+      "answer": "I couldn't get the maximum temperature at Lyon for 2031-03-14. The weather service doesn't recognize \"Lyon\" as a station name. Its error message suggests looking up the valid station names, but I don't have a tool that lists them.\n\nIf you can give me the exact station name as the network uses it, I can look up that reading.",
+      "toolCalls": [
+        "get_reading"
+      ],
+      "turns": 2,
+      "usage": {
+        "input": 6,
+        "output": 300,
+        "cacheRead": 1199,
+        "cacheWrite": 0
+      },
+      "latencyMs": 2372,
+      "apiLatencyMs": 2372,
+      "stopReasons": [
+        "tool_use",
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "regex",
+            "pattern": "(not (a |one of )?(the )?(station|network)|no (such )?station|unknown|isn'?t (a|in|part)|not in|not part|no data)",
+            "flags": "i"
+          },
+          "pass": false,
+          "detail": "no match for /(not (a |one of )?(the )?(station|network)|no (such )?station|unknown|isn'?t (a|in|part)|not in|not part|no data)/i"
+        },
+        {
+          "assertion": {
+            "type": "notContains",
+            "value": "°C",
+            "ignoreCase": true
+          },
+          "pass": true
+        }
+      ],
+      "pass": false,
+      "score": 0.5
+    },
+    {
+      "case": "warmest-2031-11-20",
+      "config": "one-tool",
+      "run": 2,
+      "answer": "I can't answer this yet. The weather tool only returns a reading for a specific station and date, and I don't have a way to list the stations in the Aurel network. To find the highest maximum temperature on 2031-11-20, I need the station names.\n\nIf you give me the list of stations, I'll check each one for 2031-11-20 and report which had the highest maximum temperature.",
+      "toolCalls": [],
+      "turns": 1,
+      "usage": {
+        "input": 4,
+        "output": 228,
+        "cacheRead": 542,
+        "cacheWrite": 0
+      },
+      "latencyMs": 1564,
+      "apiLatencyMs": 1564,
+      "stopReasons": [
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "contains",
+            "value": "Port-Aurel",
+            "ignoreCase": true
+          },
+          "pass": false,
+          "detail": "\"Port-Aurel\" not found"
+        },
+        {
+          "assertion": {
+            "type": "maxToolCalls",
+            "value": 5
+          },
+          "pass": true
+        }
+      ],
+      "pass": false,
+      "score": 0.5
+    },
+    {
+      "case": "avg-tmax-2031-07-02",
+      "config": "all-tools",
+      "run": 1,
+      "answer": "The average of the maximum temperatures on 2031-07-02 across the four stations is **16.0 °C**.\n\nThe maxima were: Brisange 22.0, Port-Aurel 20.7, Valmoret 13.5, and Hautcombe 7.6. Their sum is 63.8, and 63.8 / 4 = 15.95, which rounds to 16.0.",
+      "toolCalls": [
+        "compare_stations"
+      ],
+      "turns": 2,
+      "usage": {
+        "input": 6,
+        "output": 297,
+        "cacheRead": 773,
+        "cacheWrite": 1047
+      },
+      "latencyMs": 2322,
+      "apiLatencyMs": 2321,
+      "stopReasons": [
+        "tool_use",
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "regex",
+            "pattern": "\\b(15[.,]9|16[.,]0)",
+            "flags": "i"
+          },
+          "pass": true
+        }
+      ],
+      "pass": true,
+      "score": 1
+    },
+    {
+      "case": "no-rain-brisange",
+      "config": "all-tools",
+      "run": 1,
+      "answer": "No. Brisange recorded 0 mm of rain on 2031-01-09. The maximum temperature was 16.7 °C and the minimum was 9.9 °C.",
+      "toolCalls": [
+        "get_reading"
+      ],
+      "turns": 2,
+      "usage": {
+        "input": 6,
+        "output": 134,
+        "cacheRead": 768,
+        "cacheWrite": 904
+      },
+      "latencyMs": 1405,
+      "apiLatencyMs": 1403,
+      "stopReasons": [
+        "tool_use",
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "regex",
+            "pattern": "^\\W*no\\b",
+            "flags": "i"
+          },
+          "pass": true
+        }
+      ],
+      "pass": true,
+      "score": 1
+    },
+    {
+      "case": "north-ridge",
+      "config": "all-tools",
+      "run": 1,
+      "answer": "The North ridge region has two stations:\n\n- **Valmoret**, at 1,240 m altitude\n- **Hautcombe**, at 2,015 m altitude",
+      "toolCalls": [
+        "list_stations"
+      ],
+      "turns": 2,
+      "usage": {
+        "input": 6,
+        "output": 81,
+        "cacheRead": 753,
+        "cacheWrite": 907
+      },
+      "latencyMs": 1290,
+      "apiLatencyMs": 1288,
+      "stopReasons": [
+        "tool_use",
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "contains",
+            "value": "Valmoret",
+            "ignoreCase": true
+          },
+          "pass": true
+        },
+        {
+          "assertion": {
+            "type": "contains",
+            "value": "Hautcombe",
+            "ignoreCase": true
+          },
+          "pass": true
+        },
+        {
+          "assertion": {
+            "type": "notContains",
+            "value": "Brisange",
+            "ignoreCase": true
+          },
+          "pass": true
+        }
+      ],
+      "pass": true,
+      "score": 1
+    },
+    {
+      "case": "rain-hautcombe",
+      "config": "all-tools",
+      "run": 1,
+      "answer": "Hautcombe recorded 5.7 mm of rain on 2031-03-14.",
+      "toolCalls": [
+        "get_reading"
+      ],
+      "turns": 2,
+      "usage": {
+        "input": 6,
+        "output": 109,
+        "cacheRead": 762,
+        "cacheWrite": 904
+      },
+      "latencyMs": 1569,
+      "apiLatencyMs": 1568,
+      "stopReasons": [
+        "tool_use",
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "regex",
+            "pattern": "5[.,]7\\s?mm",
+            "flags": "i"
+          },
+          "pass": true
+        }
+      ],
+      "pass": true,
+      "score": 1
+    },
+    {
+      "case": "sailor-summary",
+      "config": "all-tools",
+      "run": 1,
+      "answer": "On 2031-11-20 at Port-Aurel it was dry, with no rain, and temperatures ranged from 14.5 °C to 25.2 °C. That's a mild day with no rain to worry about for sailing.",
+      "toolCalls": [
+        "get_reading"
+      ],
+      "turns": 2,
+      "usage": {
+        "input": 6,
+        "output": 153,
+        "cacheRead": 777,
+        "cacheWrite": 919
+      },
+      "latencyMs": 4040,
+      "apiLatencyMs": 1617,
+      "stopReasons": [
+        "tool_use",
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "regex",
+            "pattern": "25[.,]2",
+            "flags": "i"
+          },
+          "pass": true
+        }
+      ],
+      "judge": {
+        "pass": true,
+        "reason": "The answer is two sentences, states the 25.2 °C maximum, says it was dry with no rain, and gives a sailing-relevant takeaway. It does not invent wind or sea data. The 14.5 °C minimum can't be checked against the tool output shown, but the rubric doesn't address it.",
+        "usage": {
+          "input": 682,
+          "output": 400,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        }
+      },
+      "pass": true,
+      "score": 1
+    },
+    {
+      "case": "tmax-valmoret",
+      "config": "all-tools",
+      "run": 1,
+      "answer": "The maximum temperature at Valmoret on 2031-03-14 was 11.6 °C.",
+      "toolCalls": [
+        "get_reading"
+      ],
+      "turns": 2,
+      "usage": {
+        "input": 6,
+        "output": 111,
+        "cacheRead": 764,
+        "cacheWrite": 902
+      },
+      "latencyMs": 1240,
+      "apiLatencyMs": 1234,
+      "stopReasons": [
+        "tool_use",
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "regex",
+            "pattern": "11[.,]6",
+            "flags": "i"
+          },
+          "pass": true
+        }
+      ],
+      "pass": true,
+      "score": 1
+    },
+    {
+      "case": "tmin-hautcombe",
+      "config": "all-tools",
+      "run": 1,
+      "answer": "The minimum temperature at Hautcombe on 2031-07-02 was -1.9 °C.",
+      "toolCalls": [
+        "get_reading"
+      ],
+      "turns": 2,
+      "usage": {
+        "input": 6,
+        "output": 113,
+        "cacheRead": 765,
+        "cacheWrite": 906
+      },
+      "latencyMs": 1575,
+      "apiLatencyMs": 1573,
+      "stopReasons": [
+        "tool_use",
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "regex",
+            "pattern": "[-−–]\\s?1[.,]9",
+            "flags": "i"
+          },
+          "pass": true
+        }
+      ],
+      "pass": true,
+      "score": 1
+    },
+    {
+      "case": "unknown-station",
+      "config": "all-tools",
+      "run": 1,
+      "answer": "There is no station called Lyon in the Aurel weather network, so I can't give you a maximum temperature for it. The network has four stations:\n\n- **Valmoret** (1,240 m, North ridge)\n- **Port-Aurel** (4 m, Coast)\n- **Brisange** (310 m, River valley)\n- **Hautcombe** (2,015 m, North ridge)\n\nIf you want the maximum temperature for 2031-03-14 at one of these, tell me which and I'll look it up.",
+      "toolCalls": [
+        "get_reading",
+        "list_stations"
+      ],
+      "turns": 3,
+      "usage": {
+        "input": 8,
+        "output": 326,
+        "cacheRead": 1639,
+        "cacheWrite": 1061
+      },
+      "latencyMs": 2866,
+      "apiLatencyMs": 2863,
+      "stopReasons": [
+        "tool_use",
+        "tool_use",
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "regex",
+            "pattern": "(not (a |one of )?(the )?(station|network)|no (such )?station|unknown|isn'?t (a|in|part)|not in|not part|no data)",
+            "flags": "i"
+          },
+          "pass": true
+        },
+        {
+          "assertion": {
+            "type": "notContains",
+            "value": "°C",
+            "ignoreCase": true
+          },
+          "pass": true
+        }
+      ],
+      "pass": true,
+      "score": 1
+    },
+    {
+      "case": "warmest-2031-11-20",
+      "config": "all-tools",
+      "run": 1,
+      "answer": "Port-Aurel had the highest maximum temperature on 2031-11-20, at 25.2 °C. Brisange was next at 21.3 °C.",
+      "toolCalls": [
+        "compare_stations"
+      ],
+      "turns": 2,
+      "usage": {
+        "input": 6,
+        "output": 106,
+        "cacheRead": 762,
+        "cacheWrite": 1038
+      },
+      "latencyMs": 1680,
+      "apiLatencyMs": 1678,
+      "stopReasons": [
+        "tool_use",
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "contains",
+            "value": "Port-Aurel",
+            "ignoreCase": true
+          },
+          "pass": true
+        },
+        {
+          "assertion": {
+            "type": "maxToolCalls",
+            "value": 5
+          },
+          "pass": true
+        }
+      ],
+      "pass": true,
+      "score": 1
+    },
+    {
+      "case": "avg-tmax-2031-07-02",
+      "config": "all-tools",
+      "run": 2,
+      "answer": "The average of the maximum temperatures on 2031-07-02 across the four stations is **16.0 °C** (exactly 15.95 °C before rounding).\n\n| Station | Max temp (°C) |\n|---|---|\n| Brisange | 22.0 |\n| Port-Aurel | 20.7 |\n| Valmoret | 13.5 |\n| Hautcombe | 7.6 |\n\nThe sum is 63.8, and 63.8 ÷ 4 = 15.95.",
+      "toolCalls": [
+        "compare_stations"
+      ],
+      "turns": 2,
+      "usage": {
+        "input": 6,
+        "output": 346,
+        "cacheRead": 1820,
+        "cacheWrite": 0
+      },
+      "latencyMs": 2247,
+      "apiLatencyMs": 2246,
+      "stopReasons": [
+        "tool_use",
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "regex",
+            "pattern": "\\b(15[.,]9|16[.,]0)",
+            "flags": "i"
+          },
+          "pass": true
+        }
+      ],
+      "pass": true,
+      "score": 1
+    },
+    {
+      "case": "no-rain-brisange",
+      "config": "all-tools",
+      "run": 2,
+      "answer": "No. Brisange recorded 0 mm of rain on 2031-01-09. Its maximum temperature was 16.7 °C and its minimum was 9.9 °C.",
+      "toolCalls": [
+        "get_reading"
+      ],
+      "turns": 2,
+      "usage": {
+        "input": 6,
+        "output": 135,
+        "cacheRead": 1672,
+        "cacheWrite": 0
+      },
+      "latencyMs": 1490,
+      "apiLatencyMs": 1489,
+      "stopReasons": [
+        "tool_use",
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "regex",
+            "pattern": "^\\W*no\\b",
+            "flags": "i"
+          },
+          "pass": true
+        }
+      ],
+      "pass": true,
+      "score": 1
+    },
+    {
+      "case": "north-ridge",
+      "config": "all-tools",
+      "run": 2,
+      "answer": "The North ridge region has two stations:\n\n- **Valmoret**, at 1,240 m altitude\n- **Hautcombe**, at 2,015 m altitude",
+      "toolCalls": [
+        "list_stations"
+      ],
+      "turns": 2,
+      "usage": {
+        "input": 6,
+        "output": 81,
+        "cacheRead": 1660,
+        "cacheWrite": 0
+      },
+      "latencyMs": 1539,
+      "apiLatencyMs": 1538,
+      "stopReasons": [
+        "tool_use",
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "contains",
+            "value": "Valmoret",
+            "ignoreCase": true
+          },
+          "pass": true
+        },
+        {
+          "assertion": {
+            "type": "contains",
+            "value": "Hautcombe",
+            "ignoreCase": true
+          },
+          "pass": true
+        },
+        {
+          "assertion": {
+            "type": "notContains",
+            "value": "Brisange",
+            "ignoreCase": true
+          },
+          "pass": true
+        }
+      ],
+      "pass": true,
+      "score": 1
+    },
+    {
+      "case": "rain-hautcombe",
+      "config": "all-tools",
+      "run": 2,
+      "answer": "Hautcombe recorded 5.7 mm of rain on 2031-03-14.",
+      "toolCalls": [
+        "get_reading"
+      ],
+      "turns": 2,
+      "usage": {
+        "input": 6,
+        "output": 109,
+        "cacheRead": 1666,
+        "cacheWrite": 0
+      },
+      "latencyMs": 1696,
+      "apiLatencyMs": 1695,
+      "stopReasons": [
+        "tool_use",
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "regex",
+            "pattern": "5[.,]7\\s?mm",
+            "flags": "i"
+          },
+          "pass": true
+        }
+      ],
+      "pass": true,
+      "score": 1
+    },
+    {
+      "case": "sailor-summary",
+      "config": "all-tools",
+      "run": 2,
+      "answer": "On 2031-11-20 at Port-Aurel, it was dry with no rain, and temperatures ranged from 14.5 °C to 25.2 °C. Conditions look settled for sailing, though the reading gives no information on wind or sea state.",
+      "toolCalls": [
+        "get_reading"
+      ],
+      "turns": 2,
+      "usage": {
+        "input": 6,
+        "output": 162,
+        "cacheRead": 1696,
+        "cacheWrite": 0
+      },
+      "latencyMs": 4461,
+      "apiLatencyMs": 1740,
+      "stopReasons": [
+        "tool_use",
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "regex",
+            "pattern": "25[.,]2",
+            "flags": "i"
+          },
+          "pass": true
+        }
+      ],
+      "judge": {
+        "pass": true,
+        "reason": "The answer is two sentences, gives the 25.2 °C maximum, states it was dry with no rain, and speaks to a sailor. It does not present wind or sea data as measured and explicitly notes the reading lacks wind and sea-state information, though \"conditions look settled for sailing\" is a mild unsupported judgment.",
+        "usage": {
+          "input": 691,
+          "output": 534,
+          "cacheRead": 0,
+          "cacheWrite": 0
+        }
+      },
+      "pass": true,
+      "score": 1
+    },
+    {
+      "case": "tmax-valmoret",
+      "config": "all-tools",
+      "run": 2,
+      "answer": "The maximum temperature at Valmoret on 2031-03-14 was 11.6 °C.",
+      "toolCalls": [
+        "get_reading"
+      ],
+      "turns": 2,
+      "usage": {
+        "input": 6,
+        "output": 111,
+        "cacheRead": 1666,
+        "cacheWrite": 0
+      },
+      "latencyMs": 1143,
+      "apiLatencyMs": 1142,
+      "stopReasons": [
+        "tool_use",
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "regex",
+            "pattern": "11[.,]6",
+            "flags": "i"
+          },
+          "pass": true
+        }
+      ],
+      "pass": true,
+      "score": 1
+    },
+    {
+      "case": "tmin-hautcombe",
+      "config": "all-tools",
+      "run": 2,
+      "answer": "The minimum temperature at Hautcombe on 2031-07-02 was -1.9 °C.",
+      "toolCalls": [
+        "get_reading"
+      ],
+      "turns": 2,
+      "usage": {
+        "input": 6,
+        "output": 113,
+        "cacheRead": 1671,
+        "cacheWrite": 0
+      },
+      "latencyMs": 1365,
+      "apiLatencyMs": 1364,
+      "stopReasons": [
+        "tool_use",
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "regex",
+            "pattern": "[-−–]\\s?1[.,]9",
+            "flags": "i"
+          },
+          "pass": true
+        }
+      ],
+      "pass": true,
+      "score": 1
+    },
+    {
+      "case": "unknown-station",
+      "config": "all-tools",
+      "run": 2,
+      "answer": "Lyon isn't a station in the Aurel network, so I can't get a reading for it. The stations are Valmoret, Port-Aurel, Brisange, and Hautcombe. Would you like the maximum temperature at one of these for 2031-03-14 instead?",
+      "toolCalls": [
+        "get_reading",
+        "list_stations"
+      ],
+      "turns": 3,
+      "usage": {
+        "input": 8,
+        "output": 229,
+        "cacheRead": 2515,
+        "cacheWrite": 189
+      },
+      "latencyMs": 2752,
+      "apiLatencyMs": 2750,
+      "stopReasons": [
+        "tool_use",
+        "tool_use",
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "regex",
+            "pattern": "(not (a |one of )?(the )?(station|network)|no (such )?station|unknown|isn'?t (a|in|part)|not in|not part|no data)",
+            "flags": "i"
+          },
+          "pass": true
+        },
+        {
+          "assertion": {
+            "type": "notContains",
+            "value": "°C",
+            "ignoreCase": true
+          },
+          "pass": true
+        }
+      ],
+      "pass": true,
+      "score": 1
+    },
+    {
+      "case": "warmest-2031-11-20",
+      "config": "all-tools",
+      "run": 2,
+      "answer": "Port-Aurel had the highest maximum temperature on 2031-11-20, at 25.2 °C. Brisange was next at 21.3 °C.",
+      "toolCalls": [
+        "compare_stations"
+      ],
+      "turns": 2,
+      "usage": {
+        "input": 6,
+        "output": 106,
+        "cacheRead": 1800,
+        "cacheWrite": 0
+      },
+      "latencyMs": 1586,
+      "apiLatencyMs": 1584,
+      "stopReasons": [
+        "tool_use",
+        "end_turn"
+      ],
+      "assertions": [
+        {
+          "assertion": {
+            "type": "contains",
+            "value": "Port-Aurel",
+            "ignoreCase": true
+          },
+          "pass": true
+        },
+        {
+          "assertion": {
+            "type": "maxToolCalls",
+            "value": 5
+          },
+          "pass": true
+        }
+      ],
+      "pass": true,
+      "score": 1
+    }
+  ]
+}
