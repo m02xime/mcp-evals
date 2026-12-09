@@ -19,6 +19,10 @@ export interface RunResult {
   run: number;
   answer: unknown;
   toolCalls: string[];
+  /** Tool calls that returned an error (bad arguments, server error, rate limit...). */
+  toolErrors: number;
+  /** Up to 3 distinct tool error messages, to tell model mistakes from infrastructure noise. */
+  toolErrorSamples: string[];
   turns: number;
   usage: Usage;
   latencyMs: number;
@@ -72,6 +76,8 @@ export async function runCase(opts: {
   const messages: Anthropic.MessageParam[] = [{ role: "user", content: c.prompt }];
   const usage = emptyUsage();
   const toolCalls: string[] = [];
+  let toolErrors = 0;
+  const toolErrorSamples: string[] = [];
   const stopReasons: string[] = [];
   let answer: unknown;
   let turns = 0;
@@ -119,6 +125,11 @@ export async function runCase(opts: {
       const results: Anthropic.ToolResultBlockParam[] = await Promise.all(
         calls.map(async (b) => {
           const r = conn ? await conn.call(b.name, b.input) : { text: `Unknown tool: ${b.name}`, isError: true };
+          if (r.isError) {
+            toolErrors++;
+            const sample = `${b.name}: ${r.text.slice(0, 160)}`;
+            if (toolErrorSamples.length < 3 && !toolErrorSamples.includes(sample)) toolErrorSamples.push(sample);
+          }
           return { type: "tool_result" as const, tool_use_id: b.id, content: r.text, is_error: r.isError };
         }),
       );
@@ -138,7 +149,7 @@ export async function runCase(opts: {
   const checks = [...assertions.map((a) => a.pass), ...(c.rubric ? [judge?.pass ?? false] : [])];
   const pass = !error && checks.length > 0 && checks.every(Boolean);
   return {
-    case: c.id, config: opts.configId, run: opts.run, answer, toolCalls, turns, usage,
+    case: c.id, config: opts.configId, run: opts.run, answer, toolCalls, toolErrors, toolErrorSamples, turns, usage,
     latencyMs: Math.round(performance.now() - t0), apiLatencyMs: Math.round(apiMs), stopReasons,
     assertions, judge, pass, score: checks.length ? checks.filter(Boolean).length / checks.length : 0, error,
   };

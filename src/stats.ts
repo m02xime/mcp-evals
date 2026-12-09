@@ -37,6 +37,11 @@ export interface ConfigSummary {
   latencyP95s: number;
   turnsPerRun: number;
   toolCallsPerRun: number;
+  toolErrorsPerRun: number;
+  /** % of runs with at least one tool error. */
+  runsWithToolErrors: number;
+  /** Most frequent tool error messages. */
+  topToolErrors: { message: string; count: number }[];
   /** % of runs that called each tool at least once. */
   toolUsage: Record<string, number>;
   errors: Record<string, number>;
@@ -80,10 +85,19 @@ export function summarize(results: RunResult[], cases: EvalCase[], model: string
       latencyP95s: round(quantile(rs.map((r) => r.latencyMs), 0.95) / 1000),
       turnsPerRun: round(mean(rs.map((r) => r.turns))),
       toolCallsPerRun: round(mean(rs.map((r) => r.toolCalls.length))),
+      toolErrorsPerRun: round(mean(rs.map((r) => r.toolErrors ?? 0))),
+      runsWithToolErrors: round(100 * mean(rs.map((r) => +((r.toolErrors ?? 0) > 0)))),
+      topToolErrors: topMessages(rs.flatMap((r) => r.toolErrorSamples ?? [])),
       toolUsage: Object.fromEntries(tools.map((t) => [t, round(100 * mean(rs.map((r) => +r.toolCalls.includes(t))))])),
       errors,
     };
   });
+}
+
+function topMessages(xs: string[]): { message: string; count: number }[] {
+  const counts = new Map<string, number>();
+  for (const x of xs) counts.set(x, (counts.get(x) ?? 0) + 1);
+  return [...counts].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([message, count]) => ({ message, count }));
 }
 
 export interface CaseDiff { case: string; a: number; b: number }

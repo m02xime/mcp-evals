@@ -5,7 +5,7 @@ import { caseSchema } from "../src/schema.js";
 import { compare, summarize } from "../src/stats.js";
 
 const run = (config: string, c: string, run: number, pass: boolean, tools: string[] = []): RunResult => ({
-  case: c, config, run, answer: "", toolCalls: tools, turns: 1 + tools.length, assertions: [], pass, score: +pass,
+  case: c, config, run, answer: "", toolCalls: tools, toolErrors: 0, toolErrorSamples: [], turns: 1 + tools.length, assertions: [], pass, score: +pass,
   usage: { input: 1000, output: 100, cacheRead: 0, cacheWrite: 0 }, latencyMs: 1000 * run, apiLatencyMs: 900, stopReasons: [],
 });
 const cases = [caseSchema.parse({ id: "a", prompt: "?", tags: ["easy"], expect: [] }), caseSchema.parse({ id: "b", prompt: "?", tags: ["hard"], expect: [] })];
@@ -23,6 +23,18 @@ describe("summarize / compare", () => {
     expect(srv!.passRateStdev).toBeCloseTo(35.4, 1); // passes at 100 % and 50 %
     expect(srv!.costPerRun).toBeCloseTo(cost("claude-haiku-5-5", { input: 1000, output: 100, cacheRead: 0, cacheWrite: 0 })!, 6);
     expect(summarize(results, cases, "unknown-model")[0]!.costPerRun).toBeNull();
+  });
+
+  it("counts tool errors and surfaces the most frequent messages", async () => {
+    const { markdownReport } = await import("../src/report.js");
+    const noisy = [run("srv", "a", 1, false, ["t"]), run("srv", "b", 1, true, ["t"])];
+    noisy[0]!.toolErrors = 2;
+    noisy[0]!.toolErrorSamples = ["t: Too many requests"];
+    const [s] = summarize(noisy, cases, "claude-haiku-5-5");
+    expect(s).toMatchObject({ toolErrorsPerRun: 1, runsWithToolErrors: 50, topToolErrors: [{ message: "t: Too many requests", count: 1 }] });
+    const md = markdownReport({ model: "m", effort: "low", summaries: [s!], results: noisy });
+    expect(md).toContain("Warning: tool errors");
+    expect(md).toContain("t: Too many requests");
   });
 
   it("lists cases that got better or worse", () => {

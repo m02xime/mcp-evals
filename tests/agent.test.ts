@@ -59,6 +59,7 @@ describe("runCase", () => {
     const client = scripted([message([toolUse("x", "ghost", {})], "tool_use"), message([text("42")], "end_turn")]);
     const r = await runCase({ client, cfg: cfgText, configId: "a", run: 1, c, conn, system: "sys" });
     expect(r).toMatchObject({ pass: false, score: 0.5, toolCalls: ["ghost"] });
+    expect(r).toMatchObject({ toolErrors: 1, toolErrorSamples: ["ghost: nope"] });
     expect(client.calls[1]!.messages.at(-1)).toMatchObject({ content: [{ is_error: true }] });
 
     const refused = await runCase({ client: scripted([message([], "refusal")]), cfg: cfgText, configId: "a", run: 1, c, system: "s" });
