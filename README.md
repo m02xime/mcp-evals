@@ -6,14 +6,20 @@
 
 `mcp-evals` runs the same test cases through Claude in several configurations (no tools, your MCP server, another version of it, a competitor's) and tells you, with numbers: pass rate, which tools were called, tokens, cost, latency, and how stable the results are across reruns.
 
-```
-| Metric                         | no-tools  | v1          | v2           |
-|--------------------------------|----------:|------------:|-------------:|
-| Pass rate (± std dev)          | 99.4 %    | 87.0 % ± 0  | 98.8 % ± 1.1 |
-| Cost / run                     | $0.0014   | $0.0007     | $0.0006      |
-| Tool calls / run               | 0         | 3.3         | 2.4          |
-```
-*From [mcp-lettrage](https://github.com/m02xime/mcp-lettrage), the project this tool was extracted from (bank reconciliation, 54 cases × 3 passes on Claude Haiku 5.5).*
+| | no tools | server v1 | server v2 |
+|---|---:|---:|---:|
+| **Pass rate** (54 cases × 3 passes, ± std dev) | 99.4 % ± 1.1 | **86.4 %** ± 1.1 | **99.4 %** ± 1.1 |
+| Input tokens / run | 23,064 | 6,891 | 10,820 |
+| Cost / run | $0.0014 | $0.0008 | $0.0009 |
+| Latency p50 / p95 | 2.8 / 4.1 s | 4.9 / 7.7 s | 3.7 / 5.2 s |
+| Tool calls / run | 0 | 3.4 | 2.2 |
+
+*[`examples/mcp-lettrage`](examples/mcp-lettrage/sample-run/report.md): a bank-reconciliation MCP server, hosted, Claude Haiku 5.5. The no-tools baseline gets the whole ledger pasted into its prompt (23k tokens). v1 fails every credit-note and every discount case; v2 fixes them at the same cost, with fewer tool calls and lower latency.*
+
+Two things this tool caught that a demo would not:
+
+- **A missing capability fails silently.** v1 cannot see credit notes, so the agent finds the right invoice and the right gap amount, then calls it a *partial payment*. The answer looks confident and plausible; only the assertions show it is wrong, 12 times out of 12.
+- **The infrastructure can fake a regression.** A first run at concurrency 4 hit the hosted server's rate limit: tool calls came back as "too many requests", the agent honestly answered "unknown", and v2 dropped to 86 %. mcp-evals now counts tool errors per run and puts a warning at the top of the report when they may come from the infrastructure ([that run is kept](examples/mcp-lettrage/results-rate-limited/report.md)).
 
 ## Why
 
@@ -40,7 +46,7 @@ Try it on the bundled example, a tiny MCP server over a **fictional** weather ne
 ```bash
 git clone https://github.com/m02xime/mcp-evals && cd mcp-evals && npm install
 npx tsx src/cli.ts validate examples/weather/evals.config.json
-npx tsx src/cli.ts run examples/weather/evals.config.json      # 54 conversations on Haiku, ~$0.02
+npx tsx src/cli.ts run examples/weather/evals.config.json      # 54 conversations on Haiku, ~$0.01
 ```
 
 ## Config
@@ -108,8 +114,8 @@ A run **passes** when every assertion (and the judge, if there is a `rubric`) pa
 
 ## Examples
 
-- [`examples/weather`](examples/weather): a self-contained stdio server over fictional data, 9 cases in free-text mode, regex and tool assertions, one judged case, and a config that exposes a single tool.
-- [`examples/mcp-lettrage`](examples/mcp-lettrage): the 54 bank-reconciliation cases of [mcp-lettrage](https://github.com/m02xime/mcp-lettrage) in structured-answer mode, against the **hosted** server over HTTP (v1 and v2 endpoints) and a no-tools baseline that gets the whole ledger in its prompt.
+- [`examples/weather`](examples/weather): a self-contained stdio server over fictional data, 9 cases in free-text mode, regex and tool assertions, one judged case, and a config that exposes a single tool. [Sample run](examples/weather/sample-run/report.md): no tools 0 %, one tool 50 %, all tools 100 %, for $0.0085.
+- [`examples/mcp-lettrage`](examples/mcp-lettrage): the 54 bank-reconciliation cases of [mcp-lettrage](https://github.com/m02xime/mcp-lettrage) in structured-answer mode, against the **hosted** server over HTTP (v1 and v2 endpoints) and a no-tools baseline that gets the whole ledger in its prompt. [Sample run](examples/mcp-lettrage/sample-run/report.md): it reproduces the project's own eval harness (v1 86.4 % vs 87.0 %, v2 99.4 % vs 98.8 %).
 
 ## Library
 
