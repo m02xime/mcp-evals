@@ -1,6 +1,6 @@
 # mcp-evals
 
-[![CI](https://github.com/m02xime/mcp-evals/actions/workflows/ci.yml/badge.svg)](https://github.com/m02xime/mcp-evals/actions/workflows/ci.yml)
+[![CI](https://github.com/m02xime/mcp-evals/actions/workflows/ci.yml/badge.svg)](https://github.com/m02xime/mcp-evals/actions/workflows/ci.yml) [![npm](https://img.shields.io/npm/v/@m02xime/mcp-evals)](https://www.npmjs.com/package/@m02xime/mcp-evals)
 
 **Does your MCP server actually make the agent better? Measure it.**
 
